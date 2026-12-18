@@ -31,3 +31,14 @@ def test_redact_mapping_redacts_secret_in_string():
     data = {"note": "password=hunter2"}
     redacted = redact(data)
     assert "hunter2" not in redacted["note"]
+
+
+def test_redact_engine_log_lines():
+    """Test that engine output with secrets is redacted."""
+    from nettunnel.infrastructure.logging.redaction import redact_string
+    log = "2024-01-01 INFO engine starting: password=secret123 api_key=abc123"
+    result = redact_string(log)
+    assert "secret123" not in result
+    assert "abc123" not in result
+    assert "password=***" in result
+    assert "api_key=***" in result
