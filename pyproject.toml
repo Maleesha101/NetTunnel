@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nettunnel"
+version = "0.1.0"
+description = "Linux desktop application for managing legitimate proxy connections and a manually maintained mobile provider/package catalogue."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "NetTunnel contributors" }]
+dependencies = [
+    "PySide6>=6.6,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-qt>=4.2.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "types-PySide6",
+]
+
+[project.scripts]
+nettunnel = "nettunnel.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nettunnel*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["nettunnel", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501", # line length handled by formatter
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nettunnel"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+warn_return_any = true
+strict_equality = true
+# Progressively tighten: PySide6 stubs are incomplete in places.
+exclude = ["tests"]
+
+[[tool.mypy.overrides]]
+module = "PySide6.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+qt_api = "pyside6"

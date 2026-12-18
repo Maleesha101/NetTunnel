@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NetTunnel manual provider/package catalogue",
+  "type": "object",
+  "required": [
+    "providers",
+    "packages"
+  ],
+  "properties": {
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "country"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "minLength": 1
+          },
+          "website": {
+            "type": "string"
+          },
+          "support_url": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "last_reviewed": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "provider_id",
+          "name",
+          "included_apps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "default": "LKR"
+          },
+          "quota": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quota_unit": {
+            "type": "string"
+          },
+          "validity": {
+            "type": "string"
+          },
+          "included_apps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fair_use_policy": {
+            "type": "string"
+          },
+          "terms_url": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "source_checked_at": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
