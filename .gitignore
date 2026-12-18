@@ -36,6 +36,10 @@ nettunnel/data/
 htmlcov/
 .tox/
 
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+
 # OS
 .DS_Store
 Thumbs.db
