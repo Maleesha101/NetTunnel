@@ -49,6 +49,13 @@ class ProfileService:
         if profile_path.exists():
             profile_path.unlink()
 
+    def export_profile(self, profile_id: str) -> str | None:
+        """Export a profile's JSON content."""
+        profile_path = self.profiles_dir / f"{profile_id}.json"
+        if not profile_path.exists():
+            return None
+        return profile_path.read_text(encoding="utf-8")
+
 
 def _config_to_json(config: EngineConfig) -> str:
     import json
