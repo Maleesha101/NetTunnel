@@ -75,11 +75,22 @@ class ProfilesPage(QWidget):
 
         # Info panel
         self._info_label = QLabel("No profile selected")
+        self._selected_config: QWidget | None = None
         layout.addWidget(self._info_label)
 
     def _on_select(self, item: QListWidgetItem) -> None:
         profile_id = item.data(Qt.ItemDataRole.UserRole)
-        self._info_label.setText(f"Selected: {profile_id}")
+        config = self._profile_service.load_profile(profile_id)
+        if config is not None:
+            self._selected_config = config
+            self._info_label.setText(
+                f"Selected: {profile_id}\n"
+                f"Engine: {config.engine_type}, Server: {config.server}:{config.port}, "
+                f"Protocol: {config.protocol}"
+            )
+        else:
+            self._selected_config = None
+            self._info_label.setText(f"Selected: {profile_id}\nConfig not found")
         self._export_btn.setEnabled(True)
         self._rename_btn.setEnabled(True)
         self._delete_btn.setEnabled(True)
