@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from unittest.mock import patch
-
-from nettunnel.domain.models import EngineConfig
 from nettunnel.application.connection_service import ConnectionService, ConnectionState
+from nettunnel.domain.models import EngineConfig
 from nettunnel.infrastructure.engines.base import EngineAdapter
 
 

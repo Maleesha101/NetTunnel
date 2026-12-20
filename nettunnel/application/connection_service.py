@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import time
 from enum import StrEnum
-from typing import Optional
 
 from nettunnel.domain.models import EngineConfig
 from nettunnel.infrastructure.engines.base import EngineAdapter, EngineDetectionError
@@ -43,7 +42,7 @@ class ConnectionService:
 
     def __init__(self) -> None:
         self._state = ConnectionState.DISCONNECTED
-        self._engine: Optional[EngineAdapter] = None
+        self._engine: EngineAdapter | None = None
 
     @property
     def state(self) -> ConnectionState:
