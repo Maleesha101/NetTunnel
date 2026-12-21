@@ -48,8 +48,8 @@ class MainWindow(QMainWindow):
         self._packages = PackagesPage(provider_service, package_service)
         self._profiles = ProfilesPage(profile_service)
         self._connections = ConnectionsPage(connection_service)
-        self._diagnostics = DiagnosticsPage()
-        self._settings = SettingsPage()
+        self._diagnostics = DiagnosticsPage(diagnostics_service)
+        self._settings = SettingsPage(backup_service)
 
         self._pages.addWidget(self._dashboard)
         self._pages.addWidget(self._providers)
