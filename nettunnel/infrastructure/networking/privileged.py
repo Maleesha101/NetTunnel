@@ -130,9 +130,7 @@ def validate_request(request: Request) -> Response:
 def _is_plain_value(value: Any) -> bool:
     """Return True if ``value`` is a plain string/int/float/bool without
     shell metacharacters (no ``; | & ` $ ( ) < >``)."""
-    if isinstance(value, bool):
-        return True
-    if isinstance(value, int) or isinstance(value, float):
+    if isinstance(value, (bool, int, float)):
         return True
     if isinstance(value, str):
         return _no_metachars(value)

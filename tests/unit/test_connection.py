@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+
 from nettunnel.application.connection_service import ConnectionService, ConnectionState
 from nettunnel.domain.models import EngineConfig
 from nettunnel.infrastructure.engines.base import EngineAdapter
@@ -79,10 +81,8 @@ def test_connection_crash_handling_no_orphaned_process(tmp_path):
 
     # Simulate: start raises an exception
     engine._fail_start = True
-    try:
+    with contextlib.suppress(RuntimeError):
         svc.start(engine, config)
-    except RuntimeError:
-        pass
 
     assert svc.state == ConnectionState.FAILED
 
@@ -92,10 +92,8 @@ def test_connection_invalid_config_rejected():
     engine = FakeEngine()
     config = EngineConfig(engine_type="v2ray", server="", port=99999)
 
-    try:
+    with contextlib.suppress(ValueError):
         svc.start(engine, config)
-    except ValueError:
-        pass
 
     assert svc.state == ConnectionState.FAILED
 
@@ -147,8 +145,6 @@ def test_connection_detect_failure():
 
     engine = MissingEngine()
     config = EngineConfig(engine_type="v2ray", server="example.com", port=8080)
-    try:
+    with contextlib.suppress(Exception):
         svc.start(engine, config)
-    except Exception:
-        pass
     assert svc.state == ConnectionState.FAILED

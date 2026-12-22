@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Optional
+import contextlib
 
 from PySide6.QtWidgets import (
-    QLabel,
-    QPushButton,
     QFileDialog,
+    QLabel,
     QMessageBox,
+    QPushButton,
     QVBoxLayout,
     QWidget,
 )
@@ -20,14 +20,13 @@ class SettingsPage(QWidget):
     def __init__(
         self,
         backup_service,
-        parent: Optional[QWidget] = None,
+        parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
         self._backup_service = backup_service
         self._build_ui()
 
     def _build_ui(self) -> None:
-        from PySide6.QtWidgets import QPushButton
 
         layout = QVBoxLayout(self)
 
@@ -96,11 +95,19 @@ class SettingsPage(QWidget):
         if not file_path:
             return
         try:
-            text = open(file_path, encoding="utf-8").read()
-            restored = self._backup_service.restore_backup(text)
-            QMessageBox.information(self, "Restore Complete", f"Restored {restored} records")
+            with open(file_path, encoding="utf-8") as f:
+                text = f.read()
         except FileNotFoundError:
             QMessageBox.critical(self, "Restore Error", "File not found")
+            return
+        except OSError as exc:
+            QMessageBox.critical(self, "Restore Error", str(exc))
+            return
+
+        try:
+            with contextlib.suppress(OSError):
+                restored = self._backup_service.restore_backup(text)
+            QMessageBox.information(self, "Restore Complete", f"Restored {restored} records")
         except ValueError as exc:
             QMessageBox.critical(self, "Restore Error", str(exc))
         except OSError as exc:

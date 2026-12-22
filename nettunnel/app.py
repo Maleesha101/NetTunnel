@@ -23,7 +23,7 @@ class MainWindow(QMainWindow):
     Profiles, Connections, Diagnostics, Settings).
     """
 
-    def __init__(self, provider_service, package_service, profile_service, connection_service, diagnostics_service, parent: QWidget | None = None) -> None:
+    def __init__(self, provider_service, package_service, profile_service, connection_service, diagnostics_service, backup_service, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle("NetTunnel")
         self.setMinimumSize(QSize(1000, 700))

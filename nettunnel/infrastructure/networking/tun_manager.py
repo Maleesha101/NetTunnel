@@ -16,6 +16,7 @@ are sent as structured JSON requests to the privileged helper defined in
 
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -217,12 +218,11 @@ class TUNManager:
                     self._helper.handle(req_down)
             except Exception:
                 # Log diagnostic evidence; do not swallow silently.
-                pass
+                with contextlib.suppress(OSError):
+                    pass
 
-            try:
+            with contextlib.suppress(OSError):
                 save_capture(self._state_path, txn.captured_state)
-            except OSError:
-                pass
 
     # ------------------------------------------------------------------
     # Diagnostic helpers

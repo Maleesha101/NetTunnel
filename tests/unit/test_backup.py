@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-from unittest.mock import patch
 
 from nettunnel.application.backup_service import BackupService
-from nettunnel.application.provider_service import ProviderService
 from nettunnel.application.package_service import PackageService
+from nettunnel.application.provider_service import ProviderService
 
 
 def test_export_backup():
@@ -16,7 +15,7 @@ def test_export_backup():
     prov_svc = ProviderService(str(tmp))
     pkg_svc = PackageService(str(tmp))
 
-    from nettunnel.domain.models import Provider, Package
+    from nettunnel.domain.models import Package, Provider
     prov_svc.create(Provider(id="dialog", name="Dialog Axiata", country="LK"))
     pkg_svc.create(Package(id="pkg-1", provider_id="dialog", name="Social Package"))
 
@@ -35,7 +34,7 @@ def test_restore_backup():
     prov_svc1 = ProviderService(str(tmp1))
     pkg_svc1 = PackageService(str(tmp1))
 
-    from nettunnel.domain.models import Provider, Package
+    from nettunnel.domain.models import Package, Provider
     prov_svc1.create(Provider(id="dialog", name="Dialog Axiata", country="LK"))
     pkg_svc1.create(Package(id="pkg-1", provider_id="dialog", name="Social Package"))
 
@@ -67,7 +66,7 @@ def test_restore_backup_overwrites_existing():
     prov_svc1 = ProviderService(str(tmp1))
     pkg_svc1 = PackageService(str(tmp1))
 
-    from nettunnel.domain.models import Provider, Package
+    from nettunnel.domain.models import Provider
     prov_svc1.create(Provider(id="dialog", name="Dialog Axiata", country="LK"))
 
     prov_svc2 = ProviderService(str(tmp2))

@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Optional
-
-from PySide6.QtCore import QThreadPool, QRunnable
+from PySide6.QtCore import QRunnable, QThreadPool, QTimer
 from PySide6.QtWidgets import (
     QFileDialog,
-    QGroupBox,
     QHBoxLayout,
     QLabel,
     QMessageBox,
@@ -40,7 +37,7 @@ class DiagnosticsWorker(QRunnable):
 class DiagnosticsPage(QWidget):
     """Diagnostics and health checks page."""
 
-    def __init__(self, diagnostics_service: DiagnosticsService, parent: Optional[QWidget] = None) -> None:
+    def __init__(self, diagnostics_service: DiagnosticsService, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._diagnostics_service = diagnostics_service
         self._build_ui()

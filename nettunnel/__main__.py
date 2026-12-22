@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from nettunnel.application.backup_service import BackupService
 from nettunnel.application.connection_service import ConnectionService
 from nettunnel.application.diagnostics_service import DiagnosticsService
 from nettunnel.application.package_service import PackageService
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     profile_service = ProfileService(str(data_dir / "profiles"))
     connection_service = ConnectionService()
     diagnostics_service = DiagnosticsService()
+    backup_service = BackupService(provider_service, package_service)
 
     window = MainWindow(
         provider_service=provider_service,
@@ -48,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
         profile_service=profile_service,
         connection_service=connection_service,
         diagnostics_service=diagnostics_service,
+        backup_service=backup_service,
     )
     window.show()
     return app.exec()

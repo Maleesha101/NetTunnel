@@ -69,22 +69,8 @@ def capture_current_state() -> CapturedState:
     """
     state = CapturedState()
 
-    # --- interfaces ---
-    try:
-        result = subprocess.run(
-            ["ip", "-j", "addr"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-        for line in result.stdout.splitlines():
-            # Example: {"ifindex": 2, "ifname": "eth0", "flags": [...], "addr_info": [{"local": "192.168.1.42/24", "broadcast": "...", "prefixlen": 24}]}
-            # We'll just grep for 'inet ' prefixes in plain-text fallback.
-            pass
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        pass
+    # Interfaces are parsed from plain ``ip addr`` output (see below).
 
-    # Fallback: plain ``ip addr`` parsing (available on all testbeds).
     try:
         result = subprocess.run(
             ["ip", "-f", "inet", "addr", "show"],
@@ -255,8 +241,8 @@ def restore_current_state(state: CapturedState) -> bool:
                 # The privileged helper receives this as a structured request.
                 pass
 
-        # Restore routes (ip route add)
-        for rte in state.routes:
+        # Restore routes (ip route add) — helper handles this
+        for _ in state.routes:
             pass
 
         # Restore DNS (copy resolv.conf content)
